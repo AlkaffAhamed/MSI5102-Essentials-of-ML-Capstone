@@ -1,0 +1,11 @@
+torch>=2.0
+torchvision
+nibabel
+numpy
+pandas
+scikit-learn
+pyyaml
+gdown
+tqdm
+antspyx
+dcm2niix

@@ -1,0 +1,227 @@
+# Paper Validation — Run Instructions
+
+Paper: Razavian et al. (2022), *Scientific Reports*
+Repo: https://github.com/NYUMedML/CNN_design_for_AD
+
+These scripts reproduce the inference pipeline and compute AUC against the paper's reported numbers on the NACC external cohort.
+
+---
+
+## Option A: Run Locally (free, CPU-only)
+
+### Requirements
+- Python 3.8+
+- 8 GB RAM minimum (16 GB recommended)
+- ~5 GB disk (repo + weights + scans)
+
+### Steps
+
+```bash
+# 1. Setup
+chmod +x scripts/01_setup.sh
+bash scripts/01_setup.sh ./ad_validation
+
+# 2. Get your scans
+#    You need preprocessed T1w MRI scans in NIfTI format (.nii or .nii.gz).
+#    These must be Clinica t1-volume output (MNI space, each dim >= 96 voxels).
+#
+#    For ADNI data: apply for access at https://adni.loni.usc.edu/
+#    For NACC data: apply at https://naccdata.org/
+#
+#    Place scans under:
+#      ./ad_validation/scans/{participant_id}/{session_id}/t1/spm/segmentation/normalized_space/
+#    Or just dump .nii.gz files flat into ./ad_validation/scans/
+
+# 3. Verify scans
+python scripts/02_verify_scans.py --scan_dir ./ad_validation/scans
+
+# 4. (If using ADNI data) Filter out training subjects
+python scripts/05_filter_train_subjects.py \
+    --repo_dir ./ad_validation/CNN_design_for_AD \
+    --your_labels ./your_labels.tsv \
+    --output ./your_labels_filtered.tsv
+
+# 5. Run inference
+python scripts/03_run_inference.py \
+    --repo_dir ./ad_validation/CNN_design_for_AD \
+    --weights  ./ad_validation/CNN_design_for_AD/saved_model/best_model.pth.tar \
+    --scan_dir ./ad_validation/scans \
+    --labels   ./your_labels_filtered.tsv \
+    --output   ./ad_validation/results/inference_results.csv \
+    --use_age
+
+# 6. Compute AUC
+python scripts/04_compute_auc.py --results ./ad_validation/results/inference_results.csv
+```
+
+**CPU inference speed:** ~15-30 seconds per scan. For 100 scans, expect 30-50 minutes. For 2,000 scans, expect 8-16 hours.
+
+---
+
+## Option B: Cheapest Cloud GPU (Vast.ai — ~$0.15/hr)
+
+Vast.ai rents individual GPUs from third parties. An RTX 3060 or RTX 3070 instance costs $0.10-0.20/hr and is more than enough for this task. Total cost for 2,000 scans: under $1.
+
+### Steps
+
+1. **Create account** at https://vast.ai and add $5 credit (minimum).
+
+2. **Search for an instance:**
+   - Go to https://cloud.vast.ai/create/
+   - Filter: GPU RAM >= 8 GB, Disk >= 30 GB, Docker image = `pytorch/pytorch:2.1.0-cuda12.1-cudnn8-runtime`
+   - Sort by price (cheapest first)
+   - Pick any RTX 3060 / 3070 / 3080 instance at ~$0.10-0.20/hr
+
+3. **Connect via SSH:**
+   ```bash
+   # Vast.ai gives you an SSH command like:
+   ssh -p 12345 root@<instance-ip>
+   ```
+
+4. **Upload your scans:**
+   ```bash
+   # From your local machine:
+   scp -P 12345 -r ./scans root@<instance-ip>:/workspace/scans
+   scp -P 12345 ./your_labels.tsv root@<instance-ip>:/workspace/
+   scp -P 12345 -r ./scripts root@<instance-ip>:/workspace/scripts
+   ```
+
+5. **Run on the instance:**
+   ```bash
+   cd /workspace
+   bash scripts/01_setup.sh /workspace/ad_validation
+
+   # Move your uploaded scans into the work dir
+   mv /workspace/scans /workspace/ad_validation/scans
+
+   # Verify
+   python scripts/02_verify_scans.py --scan_dir /workspace/ad_validation/scans
+
+   # Filter (if ADNI data)
+   python scripts/05_filter_train_subjects.py \
+       --repo_dir /workspace/ad_validation/CNN_design_for_AD \
+       --your_labels /workspace/your_labels.tsv \
+       --output /workspace/your_labels_filtered.tsv
+
+   # Inference (GPU auto-detected)
+   python scripts/03_run_inference.py \
+       --repo_dir /workspace/ad_validation/CNN_design_for_AD \
+       --weights  /workspace/ad_validation/CNN_design_for_AD/saved_model/best_model.pth.tar \
+       --scan_dir /workspace/ad_validation/scans \
+       --labels   /workspace/your_labels_filtered.tsv \
+       --output   /workspace/ad_validation/results/inference_results.csv \
+       --use_age
+
+   # AUC
+   python scripts/04_compute_auc.py --results /workspace/ad_validation/results/inference_results.csv
+   ```
+
+6. **Download results:**
+   ```bash
+   # From local machine:
+   scp -P 12345 root@<instance-ip>:/workspace/ad_validation/results/inference_results.csv ./
+   ```
+
+7. **Destroy the instance** in Vast.ai dashboard to stop billing.
+
+**GPU inference speed:** ~1-2 seconds per scan. 2,000 scans in under 1 hour. Total cost: ~$0.15-0.30.
+
+---
+
+## Option C: Google Colab (free tier)
+
+Works if you have fewer than ~500 scans. Colab's free T4 GPU is sufficient.
+
+1. Upload the scripts folder and your scans to Google Drive.
+2. Open a new Colab notebook, select GPU runtime.
+3. Mount Drive and run:
+
+```python
+from google.colab import drive
+drive.mount('/content/drive')
+
+!cp -r /content/drive/MyDrive/scripts /content/scripts
+!bash /content/scripts/01_setup.sh /content/ad_validation
+# ... then run 02-04 as above, adjusting paths to /content/
+```
+
+Colab has session limits (runtime disconnects after ~90 min idle, 12 hr max). Fine for a few hundred scans. Not reliable for 2,000+.
+
+---
+
+## What the Scripts Do
+
+| Script | Purpose |
+|---|---|
+| `01_setup.sh` | Clone repo, install deps, download pretrained weights |
+| `02_verify_scans.py` | Check each scan is valid NIfTI with dims >= 96 |
+| `03_run_inference.py` | Load model, preprocess scans, run forward pass, save probabilities |
+| `04_compute_auc.py` | Compute per-class AUC and compare to paper |
+| `05_filter_train_subjects.py` | Remove ADNI train/val subjects from your scan list |
+
+---
+
+## Preparing Your Labels TSV
+
+If you want AUC computation, create a tab-separated file with these columns:
+
+```
+participant_id	session_id	diagnosis	age_rounded
+sub-ADNI002S0295	ses-M00	CN	72.5
+sub-ADNI002S0295	ses-M12	CN	73.5
+sub-NACC056647	ses-M00	CN	57.0
+```
+
+- `participant_id`: must match the folder name or appear in the scan path
+- `session_id`: must match the folder name (e.g. ses-M00)
+- `diagnosis`: one of CN, MCI, AD
+- `age_rounded`: age in years, rounded to nearest 0.5 (needed only with `--use_age`)
+
+If you are using the repo's own test split, the file `datasets/files/Test_diagnosis_ADNI.tsv` already has this format.
+
+---
+
+## Preprocessing (if your scans are raw)
+
+If `02_verify_scans.py` fails because your scans are not in MNI space or have wrong dimensions, you need to preprocess them first using Clinica:
+
+```bash
+pip install clinica
+# Convert to BIDS format first, then:
+clinica run t1-volume <bids_dir> <caps_dir> -tsv <subjects.tsv>
+```
+
+This is the most time-consuming step (10-30 min per scan on CPU). The model was trained on Clinica t1-volume output, so using a different preprocessing pipeline will likely give different results.
+
+---
+
+## Repo Data Splits (verified counts)
+
+| Split | File | Rows (scans) | Unique subjects | CN | MCI | AD |
+|---|---|---|---|---|---|---|
+| ADNI Train | `Train_diagnosis_ADNI.tsv` | 1,939 | 463 | 567 | 840 | 527 |
+| ADNI Val | `Val_diagnosis_ADNI.tsv` | 389 | 99 | 126 | 138 | 124 |
+| ADNI Test | `Test_diagnosis_ADNI.tsv` | 380 | 96 | 105 | 140 | 135 |
+| NACC External | `NACC_volumes.tsv` | 2,045 | 1,522 | 1,281 | 322 | 442 |
+
+Note: `NACC_volumes.tsv` is comma-separated (not tab-separated despite the .tsv extension). The scripts handle both formats.
+
+## Expected Results
+
+On the NACC external validation cohort (1,522 subjects, 2,045 scans), the paper reports:
+
+| Class | AUC |
+|---|---|
+| CN vs rest | 0.8512 |
+| MCI vs rest | 0.6245 |
+| AD vs rest | 0.8921 |
+
+If your numbers are within ~5 percentage points of these, the model validates on your data. If significantly lower, the most common causes are preprocessing mismatches or population differences.
+
+## Checkpoint Details (verified)
+
+The Google Drive checkpoint (`best_model.pth.tar`, 346 MB) contains:
+- Epoch 17, best validation accuracy 61.4%, best loss 0.744
+- 90,536,771 parameters (expansion=8, feat_dim=1024, nhid=512)
+- State dict keys prefixed with `model.` (from FullModel wrapper)
+- Includes age encoder weights (AgeEncoding with 512-dim positional encoding)

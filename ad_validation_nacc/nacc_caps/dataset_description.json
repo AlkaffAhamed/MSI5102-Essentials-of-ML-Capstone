@@ -1,0 +1,62 @@
+{
+    "Name": "684f111e-d862-4708-972b-c629bc4ef972",
+    "BIDSVersion": "1.6.0",
+    "CAPSVersion": "1.0.0",
+    "DatasetType": "derivative",
+    "Processing": [
+        {
+            "Name": "t1-volume-dartel2mni",
+            "Date": "2026-04-06T12:47:57.768213",
+            "Author": "thesq",
+            "Machine": "AdrianHomePC",
+            "InputPath": "/home/thesq/Alz/ad_validation/nacc_bids",
+            "ClinicaVersion": "0.11.0",
+            "Dependencies": [
+                {
+                    "Name": "spm standalone",
+                    "VersionConstraint": ">=25",
+                    "InstalledVersion": "25.25.1.2"
+                }
+            ]
+        },
+        {
+            "Name": "t1-volume-parcellation",
+            "Date": "2026-04-06T12:51:33.484890",
+            "Author": "thesq",
+            "Machine": "AdrianHomePC",
+            "InputPath": "/home/thesq/Alz/ad_validation/nacc_caps",
+            "ClinicaVersion": "0.11.0",
+            "Dependencies": []
+        },
+        {
+            "Name": "t1-volume-tissue-segmentation",
+            "Date": "2026-04-06T13:08:35.579567",
+            "Author": "thesq",
+            "Machine": "AdrianHomePC",
+            "InputPath": "/home/thesq/Alz/ad_validation/nacc_bids",
+            "ClinicaVersion": "0.11.0",
+            "Dependencies": [
+                {
+                    "Name": "spm standalone",
+                    "VersionConstraint": ">=25",
+                    "InstalledVersion": "25.25.1.2"
+                }
+            ]
+        },
+        {
+            "Name": "t1-volume-register-dartel",
+            "Date": "2026-04-06T13:15:11.034859",
+            "Author": "thesq",
+            "Machine": "AdrianHomePC",
+            "InputPath": "/home/thesq/Alz/ad_validation/nacc_bids",
+            "ClinicaVersion": "0.11.0",
+            "Dependencies": [
+                {
+                    "Name": "spm standalone",
+                    "VersionConstraint": ">=25",
+                    "InstalledVersion": "25.25.1.2"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,80 @@
+%-----------------------------------------------------------------------
+% Job saved on 31-Mar-2026 19:05:41 by cfg_util (rev $Rev: 8183 $)
+% spm SPM - Unknown
+% cfg_basicio BasicIO - Unknown
+%-----------------------------------------------------------------------
+matlabbatch{1}.cfg_basicio.file_dir.file_ops.cfg_gunzip_files.files = {'[___INPUT_FILE_NAME___]'};
+matlabbatch{1}.cfg_basicio.file_dir.file_ops.cfg_gunzip_files.outdir = {''};
+matlabbatch{1}.cfg_basicio.file_dir.file_ops.cfg_gunzip_files.keep = true;
+matlabbatch{2}.spm.spatial.preproc.channel.vols(1) = cfg_dep('Gunzip Files: Gunzipped Files', substruct('.','val', '{}',{1}, '.','val', '{}',{1}, '.','val', '{}',{1}, '.','val', '{}',{1}), substruct('()',{':'}));
+matlabbatch{2}.spm.spatial.preproc.channel.biasreg = 0.0001;
+matlabbatch{2}.spm.spatial.preproc.channel.biasfwhm = 60;
+matlabbatch{2}.spm.spatial.preproc.channel.write = [0 1];
+matlabbatch{2}.spm.spatial.preproc.tissue(1).tpm = {'C:\Users\Alkaff\Downloads\Compressed\NACC\spm_standalone_25.01.02_Windows\spm_standalone\spm25_mcr\spm25\tpm\TPM.nii,1'};
+matlabbatch{2}.spm.spatial.preproc.tissue(1).ngaus = 1;
+matlabbatch{2}.spm.spatial.preproc.tissue(1).native = [1 0];
+matlabbatch{2}.spm.spatial.preproc.tissue(1).warped = [0 0];
+matlabbatch{2}.spm.spatial.preproc.tissue(2).tpm = {'C:\Users\Alkaff\Downloads\Compressed\NACC\spm_standalone_25.01.02_Windows\spm_standalone\spm25_mcr\spm25\tpm\TPM.nii,2'};
+matlabbatch{2}.spm.spatial.preproc.tissue(2).ngaus = 1;
+matlabbatch{2}.spm.spatial.preproc.tissue(2).native = [1 0];
+matlabbatch{2}.spm.spatial.preproc.tissue(2).warped = [0 0];
+matlabbatch{2}.spm.spatial.preproc.tissue(3).tpm = {'C:\Users\Alkaff\Downloads\Compressed\NACC\spm_standalone_25.01.02_Windows\spm_standalone\spm25_mcr\spm25\tpm\TPM.nii,3'};
+matlabbatch{2}.spm.spatial.preproc.tissue(3).ngaus = 2;
+matlabbatch{2}.spm.spatial.preproc.tissue(3).native = [1 0];
+matlabbatch{2}.spm.spatial.preproc.tissue(3).warped = [0 0];
+matlabbatch{2}.spm.spatial.preproc.tissue(4).tpm = {'C:\Users\Alkaff\Downloads\Compressed\NACC\spm_standalone_25.01.02_Windows\spm_standalone\spm25_mcr\spm25\tpm\TPM.nii,4'};
+matlabbatch{2}.spm.spatial.preproc.tissue(4).ngaus = 3;
+matlabbatch{2}.spm.spatial.preproc.tissue(4).native = [1 0];
+matlabbatch{2}.spm.spatial.preproc.tissue(4).warped = [0 0];
+matlabbatch{2}.spm.spatial.preproc.tissue(5).tpm = {'C:\Users\Alkaff\Downloads\Compressed\NACC\spm_standalone_25.01.02_Windows\spm_standalone\spm25_mcr\spm25\tpm\TPM.nii,5'};
+matlabbatch{2}.spm.spatial.preproc.tissue(5).ngaus = 4;
+matlabbatch{2}.spm.spatial.preproc.tissue(5).native = [1 0];
+matlabbatch{2}.spm.spatial.preproc.tissue(5).warped = [0 0];
+matlabbatch{2}.spm.spatial.preproc.tissue(6).tpm = {'C:\Users\Alkaff\Downloads\Compressed\NACC\spm_standalone_25.01.02_Windows\spm_standalone\spm25_mcr\spm25\tpm\TPM.nii,6'};
+matlabbatch{2}.spm.spatial.preproc.tissue(6).ngaus = 2;
+matlabbatch{2}.spm.spatial.preproc.tissue(6).native = [0 0];
+matlabbatch{2}.spm.spatial.preproc.tissue(6).warped = [0 0];
+matlabbatch{2}.spm.spatial.preproc.warp.mrf = 1;
+matlabbatch{2}.spm.spatial.preproc.warp.cleanup = 1;
+matlabbatch{2}.spm.spatial.preproc.warp.reg = [0 0 0.1 0.01 0.04];
+matlabbatch{2}.spm.spatial.preproc.warp.affreg = 'mni';
+matlabbatch{2}.spm.spatial.preproc.warp.fwhm = 0;
+matlabbatch{2}.spm.spatial.preproc.warp.samp = 3;
+matlabbatch{2}.spm.spatial.preproc.warp.write = [0 1];
+matlabbatch{2}.spm.spatial.preproc.warp.vox = NaN;
+matlabbatch{2}.spm.spatial.preproc.warp.bb = [NaN NaN NaN
+                                              NaN NaN NaN];
+matlabbatch{3}.spm.util.imcalc.input(1) = cfg_dep('Segment: INU corrected (1)', substruct('.','val', '{}',{2}, '.','val', '{}',{1}, '.','val', '{}',{1}), substruct('.','channel', '()',{1}, '.','biascorr', '()',{':'}));
+matlabbatch{3}.spm.util.imcalc.input(2) = cfg_dep('Segment: c1 Images', substruct('.','val', '{}',{2}, '.','val', '{}',{1}, '.','val', '{}',{1}), substruct('.','tiss', '()',{1}, '.','c', '()',{':'}));
+matlabbatch{3}.spm.util.imcalc.input(3) = cfg_dep('Segment: c2 Images', substruct('.','val', '{}',{2}, '.','val', '{}',{1}, '.','val', '{}',{1}), substruct('.','tiss', '()',{2}, '.','c', '()',{':'}));
+matlabbatch{3}.spm.util.imcalc.input(4) = cfg_dep('Segment: c3 Images', substruct('.','val', '{}',{2}, '.','val', '{}',{1}, '.','val', '{}',{1}), substruct('.','tiss', '()',{3}, '.','c', '()',{':'}));
+matlabbatch{3}.spm.util.imcalc.output = 'output';
+matlabbatch{3}.spm.util.imcalc.outdir = {''};
+matlabbatch{3}.spm.util.imcalc.expression = 'i1.*((i2+i3+i4)>0.5)';
+matlabbatch{3}.spm.util.imcalc.var = struct('name', {}, 'value', {});
+matlabbatch{3}.spm.util.imcalc.options.dmtx = 0;
+matlabbatch{3}.spm.util.imcalc.options.mask = 0;
+matlabbatch{3}.spm.util.imcalc.options.interp = 1;
+matlabbatch{3}.spm.util.imcalc.options.dtype = 16;
+matlabbatch{4}.spm.spatial.normalise.write.subj.def(1) = cfg_dep('Segment: Forward Deformations', substruct('.','val', '{}',{2}, '.','val', '{}',{1}, '.','val', '{}',{1}), substruct('.','fordef', '()',{':'}));
+matlabbatch{4}.spm.spatial.normalise.write.subj.resample(1) = cfg_dep('Image Calculator: ImCalc Computed Image: output', substruct('.','val', '{}',{3}, '.','val', '{}',{1}, '.','val', '{}',{1}), substruct('.','files'));
+matlabbatch{4}.spm.spatial.normalise.write.woptions.bb = [-78 -112 -70
+                                                          78 76 85];
+matlabbatch{4}.spm.spatial.normalise.write.woptions.vox = [1.5 1.5 1.5];
+matlabbatch{4}.spm.spatial.normalise.write.woptions.interp = 4;
+matlabbatch{4}.spm.spatial.normalise.write.woptions.prefix = 'w';
+matlabbatch{5}.cfg_basicio.file_dir.file_ops.cfg_gzip_files.files(1) = cfg_dep('Normalise: Write: Normalised Images (Subj 1)', substruct('.','val', '{}',{4}, '.','val', '{}',{1}, '.','val', '{}',{1}, '.','val', '{}',{1}), substruct('()',{1}, '.','files'));
+matlabbatch{5}.cfg_basicio.file_dir.file_ops.cfg_gzip_files.outdir = {'[___OUTPUT_DIR___]'};
+matlabbatch{5}.cfg_basicio.file_dir.file_ops.cfg_gzip_files.keep = true;
+matlabbatch{6}.cfg_basicio.file_dir.file_ops.file_move.files(1) = cfg_dep('Gunzip Files: Gunzipped Files', substruct('.','val', '{}',{1}, '.','val', '{}',{1}, '.','val', '{}',{1}, '.','val', '{}',{1}), substruct('()',{':'}));
+matlabbatch{6}.cfg_basicio.file_dir.file_ops.file_move.files(2) = cfg_dep('Segment: Seg Params', substruct('.','val', '{}',{2}, '.','val', '{}',{1}, '.','val', '{}',{1}), substruct('.','param', '()',{':'}));
+matlabbatch{6}.cfg_basicio.file_dir.file_ops.file_move.files(3) = cfg_dep('Segment: INU corrected (1)', substruct('.','val', '{}',{2}, '.','val', '{}',{1}, '.','val', '{}',{1}), substruct('.','channel', '()',{1}, '.','biascorr', '()',{':'}));
+matlabbatch{6}.cfg_basicio.file_dir.file_ops.file_move.files(4) = cfg_dep('Segment: c1 Images', substruct('.','val', '{}',{2}, '.','val', '{}',{1}, '.','val', '{}',{1}), substruct('.','tiss', '()',{1}, '.','c', '()',{':'}));
+matlabbatch{6}.cfg_basicio.file_dir.file_ops.file_move.files(5) = cfg_dep('Segment: c2 Images', substruct('.','val', '{}',{2}, '.','val', '{}',{1}, '.','val', '{}',{1}), substruct('.','tiss', '()',{2}, '.','c', '()',{':'}));
+matlabbatch{6}.cfg_basicio.file_dir.file_ops.file_move.files(6) = cfg_dep('Segment: c3 Images', substruct('.','val', '{}',{2}, '.','val', '{}',{1}, '.','val', '{}',{1}), substruct('.','tiss', '()',{3}, '.','c', '()',{':'}));
+matlabbatch{6}.cfg_basicio.file_dir.file_ops.file_move.files(7) = cfg_dep('Segment: c4 Images', substruct('.','val', '{}',{2}, '.','val', '{}',{1}, '.','val', '{}',{1}), substruct('.','tiss', '()',{4}, '.','c', '()',{':'}));
+matlabbatch{6}.cfg_basicio.file_dir.file_ops.file_move.files(8) = cfg_dep('Segment: c5 Images', substruct('.','val', '{}',{2}, '.','val', '{}',{1}, '.','val', '{}',{1}), substruct('.','tiss', '()',{5}, '.','c', '()',{':'}));
+matlabbatch{6}.cfg_basicio.file_dir.file_ops.file_move.files(9) = cfg_dep('Segment: Forward Deformations', substruct('.','val', '{}',{2}, '.','val', '{}',{1}, '.','val', '{}',{1}), substruct('.','fordef', '()',{':'}));
+matlabbatch{6}.cfg_basicio.file_dir.file_ops.file_move.files(10) = cfg_dep('Image Calculator: ImCalc Computed Image: output', substruct('.','val', '{}',{3}, '.','val', '{}',{1}, '.','val', '{}',{1}), substruct('.','files'));
+matlabbatch{6}.cfg_basicio.file_dir.file_ops.file_move.files(11) = cfg_dep('Normalise: Write: Normalised Images (Subj 1)', substruct('.','val', '{}',{4}, '.','val', '{}',{1}, '.','val', '{}',{1}, '.','val', '{}',{1}), substruct('()',{1}, '.','files'));
+matlabbatch{6}.cfg_basicio.file_dir.file_ops.file_move.action.delete = false;

@@ -1,0 +1,6 @@
+participant_id	session_id	diagnosis	age_rounded
+NACC001341_T1w		CN	72.0
+NACC002424_T1w		CN	68.0
+NACC004873_T1w		MCI	75.0
+NACC006454_T1w		MCI	70.0
+NACC007445_T1w		AD	80.0
